@@ -1,5 +1,7 @@
 # Evidence Loop Vercel Web Analytics Connector
 
+[![Evidence Loop Analytics connector. Which visit counts can enter an evidence packet?](docs/visuals/cover.svg)](https://github.com/NavidBroumandfar/evidence-loop-vercel-web-analytics-connector/wiki)
+
 A secure, opt-in connector for the Vercel Web Analytics visits/count endpoint
 that emits Connector Exchange Envelope v1 JSON compatible with the public
 evidence-loop contract. Version `0.1.0` is available from GitHub Releases;
@@ -7,6 +9,13 @@ PyPI publication remains separately gated. A bounded
 read-only live validation on 2026-07-22 confirmed the current
 provider response shape and the sanitized envelope-to-core round trip. No live
 response body, metric value, credential, project ID, or team ID is committed.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/visuals/workflow-mobile.svg">
+  <img width="100%" src="docs/visuals/workflow.svg" alt="The connector checks site identity before collection, then validates the response. A failed check produces no envelope.">
+</picture>
+
+[Connector](src/evidence_loop_vercel_web_analytics/connector.py) · [Output checks](src/evidence_loop_vercel_web_analytics/safety.py) · [Architecture](docs/architecture.md)
 
 ## Features
 
